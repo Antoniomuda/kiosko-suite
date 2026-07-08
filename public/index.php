@@ -72,4 +72,61 @@ $router->get('/tienda', function () {
     echo (new TiendaController())->catalogo();
 });
 
+$router->post('/tienda/carrito/agregar', function () {
+    if (!Auth::comprobado()) {
+        header('Location: ' . url('login'));
+        exit;
+    }
+
+    $productoId = (int) ($_POST['producto_id'] ?? 0);
+    (new TiendaController())->agregarAlCarrito($productoId);
+
+    header('Location: ' . volverAtras('tienda'));
+    exit;
+});
+
+$router->post('/tienda/carrito/decrementar', function () {
+    if (!Auth::comprobado()) {
+        header('Location: ' . url('login'));
+        exit;
+    }
+
+    $productoId = (int) ($_POST['producto_id'] ?? 0);
+    (new TiendaController())->decrementarEnCarrito($productoId);
+
+    header('Location: ' . volverAtras('tienda'));
+    exit;
+});
+
+$router->post('/tienda/carrito/quitar', function () {
+    if (!Auth::comprobado()) {
+        header('Location: ' . url('login'));
+        exit;
+    }
+
+    $productoId = (int) ($_POST['producto_id'] ?? 0);
+    (new TiendaController())->quitarDelCarrito($productoId);
+
+    header('Location: ' . url('tienda/carrito'));
+    exit;
+});
+
+$router->get('/tienda/carrito', function () {
+    if (!Auth::comprobado()) {
+        header('Location: ' . url('login'));
+        exit;
+    }
+
+    echo (new TiendaController())->verCarrito();
+});
+
+$router->post('/tienda/pedido/confirmar', function () {
+    if (!Auth::comprobado()) {
+        header('Location: ' . url('login'));
+        exit;
+    }
+
+    echo (new TiendaController())->confirmarPedido();
+});
+
 $router->despachar($_SERVER['REQUEST_METHOD'], $_SERVER['REQUEST_URI']);
